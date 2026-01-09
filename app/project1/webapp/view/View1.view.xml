@@ -1,0 +1,47 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page id="loginPage" showHeader="false" backgroundDesign="Solid">
+        <content>
+            <VBox id="_IDGenVBox16" class="loginPageRoot" fitContainer="true" justifyContent="Center" alignItems="Center">
+                
+                <!-- Card container -->
+                <Panel id="loginCard" class="loginCard" backgroundDesign="Translucent" width="520px">
+                    <content>
+                        <VBox id="_IDGenVBox17" class="cardInner" justifyContent="Center" alignItems="Center" width="100%">
+                            
+                            <!-- Branding -->
+                            <Text id="_IDGenText19" class="brandTitle" text="Vendor Portal" />
+                            <Text id="_IDGenText20" class="brandSubtitle" text="Onboarding &amp; Approval System" />
+
+                            <!-- Form -->
+                            <VBox id="_IDGenVBox18" class="formBox">
+                                
+                                <!-- Email -->
+                                <Label id="_IDGenLabel10" text="Email" />
+                                <Input id="emailInput" placeholder="Enter Email" type="Email" tooltip="Enter your email" />
+
+                                <!-- Password -->
+                                <Label id="_IDGenLabel11" text="Password" class="topSpace" />
+                                <Input id="passwordInput" type="Password" placeholder="Enter Password" tooltip="Enter your password" />
+
+                                <!-- Login Button -->
+                                <Button id="loginBtn" class="loginButton" text="Login" type="Emphasized" press="onLogin" />
+
+                                <!-- Register Link -->
+                                <Link id="registerLink" text="New User? Register Here" press="onRegister" class="sapUiSmallMarginTop" />
+
+                                <!-- Admin Login Button -->
+                                <Button id="adminLoginBtn" text="Login as Admin" type="Attention" press="onAdminLogin" icon="sap-icon://shield" class="sapUiSmallMarginTop" />
+                            </VBox>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

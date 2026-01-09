@@ -1,0 +1,145 @@
+
+<mvc:View
+  controllerName="project1.controller.vendordetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.uxap"
+  xmlns:m="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:Form="sap.ui.layout.form"
+  xmlns:t="sap.ui.table">
+
+  <ObjectPageLayout id="opl" showTitleInHeaderContent="true">
+    <!-- Header Title -->
+    <headerTitle>
+      <ObjectPageDynamicHeaderTitle id="vendorHeader">
+        <!-- Expanded Header -->
+        <expandedHeading>
+          <m:Title id="_IDGenTitle6" text="{vendorName}" level="H3"/>
+        </expandedHeading>
+        <expandedContent>
+          <m:ObjectStatus id="_IDGenObjectStatus4" text="{status}"
+            state="{= ${status} === 'Approved' ? 'Success' : ${status} === 'Denied' ? 'Error' : 'Warning'}"/>
+        </expandedContent>
+
+        <!-- Snapped Header -->
+        <snappedHeading>
+          <m:Title id="_IDGenTitle7" text="{vendorName}" level="H4"/>
+        </snappedHeading>
+        <snappedContent>
+          <m:ObjectStatus id="_IDGenObjectStatus5" text="{status}"
+            state="{= ${status} === 'Approved' ? 'Success' : ${status} === 'Denied' ? 'Error' : 'Warning'}"/>
+        </snappedContent>
+      </ObjectPageDynamicHeaderTitle>
+    </headerTitle>
+
+    
+<headerContent>
+     <m:Button id="_IDGenButton3" icon="sap-icon://nav-back" type="Transparent" press="onNavBack"/>
+    </headerContent>
+
+
+    
+    <sections>
+ 
+      <!-- Vendor Profile -->
+      <ObjectPageSection id="_IDGenObjectPageSection" 
+      title="Vendor Profile">
+        <subSections>
+          <ObjectPageSubSection id="_IDGenObjectPageSubSection">
+            <blocks>
+              <Form:SimpleForm id="_IDGenSimpleForm3" editable="false" layout="ResponsiveGridLayout"
+                               columnsXL="2" columnsL="2" columnsM="1">
+                <m:Label id="_IDGenLabel39" text="Vendor Name"/><m:Text id="_IDGenText33" text="{vendorName}"/>
+                <m:Label id="_IDGenLabel40" text="Email"/><m:Text id="_IDGenText34" text="{email}"/>
+                <m:Label id="_IDGenLabel41" text="Phone"/><m:Text id="_IDGenText35" text="{phone}"/>
+                <m:Label id="_IDGenLabel50" text="Company"/><m:Text id="_IDGenText36" text="{companyName}"/>
+                <m:Label id="_IDGenLabel51" text="Category"/><m:Text id="_IDGenText37" text="{category}"/>
+                <m:Label id="_IDGenLabel52" text="Address"/><m:Text id="_IDGenText38" text="{address}"/>
+                <m:Label id="_IDGenLabel53" text="City"/><m:Text id="_IDGenText39" text="{city}"/>
+                <m:Label id="_IDGenLabel54" text="State"/><m:Text id="_IDGenText40" text="{state}"/>
+                <m:Label id="_IDGenLabel55" text="Zip"/><m:Text id="_IDGenText41" text="{zip}"/>
+                <m:Label id="_IDGenLabel56" text="Primary Tax ID"/><m:Text id="_IDGenText42" text="{taxId}"/>
+                <m:Label id="_IDGenLabel57" text="Primary Bank Account"/><m:Text id="_IDGenText43" text="{bankAccount}"/>
+                <m:Label id="_IDGenLabel58" text="IFSC"/><m:Text id="_IDGenText44" text="{ifsc}"/>
+                <m:Label id="_IDGenLabel59" text="Status"/>
+                <m:ObjectStatus id="_IDGenObjectStatus6" text="{status}"
+                  state="{= ${status} === 'Approved' ? 'Success' : ${status} === 'Denied' ? 'Error' : 'Warning'}"/>
+                <m:Label id="_IDGenLabel60" text="Created At"/>
+                <m:Text id="_IDGenText45" text="{ path: 'createdAt', formatter: '.formatDateTime' }"/>
+              </Form:SimpleForm>
+            </blocks>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+
+      <!-- Bank Accounts (root set; controller filters by createdBy_ID) -->
+      <ObjectPageSection id="_IDGenObjectPageSection1" title="Bank Accounts">
+        <subSections>
+          <ObjectPageSubSection id="_IDGenObjectPageSubSection1">
+            <blocks>
+              <m:Table id="accountsTable" width="auto" items="{/Accounts}" noDataText="No accounts found for this user">
+                <m:columns>
+                  <m:Column id="_IDGenColumn19"><m:Text id="_IDGenText46" text="Account Holder"/></m:Column>
+                  <m:Column id="_IDGenColumn20"><m:Text id="_IDGenText47" text="Account Number"/></m:Column>
+                  <m:Column id="_IDGenColumn21"><m:Text id="_IDGenText48" text="IFSC"/></m:Column>
+                  <m:Column id="_IDGenColumn22"><m:Text id="_IDGenText49" text="Bank"/></m:Column>
+                  <m:Column id="_IDGenColumn23"><m:Text id="_IDGenText50" text="Type"/></m:Column>
+                  <m:Column id="_IDGenColumn25"><m:Text id="_IDGenText52" text="Created At"/></m:Column>
+                </m:columns>
+                <m:items>
+                  <m:ColumnListItem id="_IDGenColumnListItem4">
+                    <m:cells>
+                      <m:Text id="_IDGenText53" text="{Accountholde}"/>
+                      <m:Text id="_IDGenText54" text="{accountNumber}"/>
+                      <m:Text id="_IDGenText55" text="{ifsc}"/>
+                      <m:Text id="_IDGenText56" text="{bankName}"/>
+                      <m:Text id="_IDGenText57" text="{accountType}"/>
+                      <m:Text id="_IDGenText58" text="{ path: 'createdAt', formatter: '.formatDateTime' }"/>
+                    </m:cells>
+                  </m:ColumnListItem>
+                </m:items>
+              </m:Table>
+            </blocks>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+
+      <!-- Tax IDs (root set; controller filters by createdBy_ID) -->
+      <ObjectPageSection id="_IDGenObjectPageSection2" title="Tax IDs">
+        <subSections>
+          <ObjectPageSubSection id="_IDGenObjectPageSubSection2">
+            <blocks>
+              <m:Table id="taxTable" width="auto" items="{/TaxIds}" noDataText="No tax IDs found for this user">
+                <m:columns>
+                  <m:Column id="_IDGenColumn26"><m:Text id="_IDGenText59" text="Name"/></m:Column>
+                  <m:Column id="_IDGenColumn27"><m:Text id="_IDGenText60" text="Type"/></m:Column>
+                  <m:Column id="_IDGenColumn28"><m:Text id="_IDGenText61" text="Tax ID"/></m:Column>
+                  <m:Column id="_IDGenColumn29"><m:Text id="_IDGenText62" text="Country"/></m:Column>
+                  <m:Column id="_IDGenColumn30"><m:Text id="_IDGenText63" text="State Code"/></m:Column>
+                  <m:Column id="_IDGenColumn31"><m:Text id="_IDGenText64" text="Effective From"/></m:Column>
+                  <m:Column id="_IDGenColumn32"><m:Text id="_IDGenText65" text="Effective To"/></m:Column>
+             
+                  <m:Column id="_IDGenColumn34"><m:Text id="_IDGenText67" text="Created At"/></m:Column>
+                </m:columns>
+                <m:items>
+                  <m:ColumnListItem id="_IDGenColumnListItem5">
+                    <m:cells>
+                      <m:Text id="_IDGenText68" text="{name}"/>
+                      <m:Text id="_IDGenText69" text="{taxType}"/>
+                      <m:Text id="_IDGenText70" text="{taxId}"/>
+                      <m:Text id="_IDGenText71" text="{country}"/>
+                      <m:Text id="_IDGenText72" text="{stateCode}"/>
+                      <m:Text id="_IDGenText73" text="{ path: 'effectiveFrom', formatter: '.formatDate' }"/>
+                      <m:Text id="_IDGenText74" text="{ path: 'effectiveTo', formatter: '.formatDate' }"/>
+                      <m:Text id="_IDGenText75" text="{ path: 'createdAt', formatter: '.formatDateTime' }"/>
+                    </m:cells>
+                  </m:ColumnListItem>
+                </m:items>
+              </m:Table>
+            </blocks>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+    </sections>
+  </ObjectPageLayout>
+</mvc:View>

@@ -1,0 +1,81 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="updateVendorDialog" title="Update Vendor Details" stretch="true">
+        <content>
+            <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+                <Panel id="_IDGenPanel" headerText="Vendor Information" expandable="false">
+                    <content>
+                        <!-- Vendor Name -->
+                        <Label id="_IDGenLabel17" text="Vendor Name" labelFor="_IDGenInput"/>
+                        <Input id="_IDGenInput" value="{vendorName}" placeholder="Vendor Name"/>
+
+                        <!-- Email -->
+                        <Label id="_IDGenLabel18" text="Email" labelFor="_IDGenInput1"/>
+                        <Input id="_IDGenInput1" value="{email}" type="Email" placeholder="Email"/>
+
+                        <!-- Phone -->
+                        <Label id="_IDGenLabel19" text="Phone" labelFor="_IDGenInput2"/>
+                        <Input id="_IDGenInput2" value="{phone}" type="Tel" placeholder="Phone"/>
+
+                        <!-- Company Name -->
+                        <Label id="_IDGenLabel20" text="Company Name" labelFor="_IDGenInput3"/>
+                        <Input id="_IDGenInput3" value="{companyName}" placeholder="Company Name"/>
+
+                        <!-- Category Dropdown -->
+                        <Label id="_IDGenLabel21" text="Category" labelFor="companyCategory1"/>
+                        <Select id="companyCategory1" selectedKey="{category}" width="100%">
+                            <items>
+                                <core:Item id="_IDGenItem12" key="IT"          text="IT Services"/>
+                                <core:Item id="_IDGenItem13" key="Monitoring"  text="Monitoring"/>
+                                <core:Item id="_IDGenItem14" key="Finance"     text="Finance"/>
+                                <core:Item id="_IDGenItem15" key="Construction" text="Construction Firms"/>
+                                <core:Item id="_IDGenItem16" key="Automotive"  text="Automotive Companies"/>
+                                <core:Item id="_IDGenItem17" key="Banking"     text="Banking Firms"/>
+                            </items>
+                        </Select>
+
+                        <!-- Address -->
+                        <Label id="_IDGenLabel22" text="Address" labelFor="_IDGenInput4"/>
+                        <Input id="_IDGenInput4" value="{address}" placeholder="Address"/>
+
+                        <!-- City -->
+                        <Label id="_IDGenLabel23" text="City" labelFor="_IDGenInput5"/>
+                        <Input id="_IDGenInput5" value="{city}" placeholder="City"/>
+
+                        <!-- State -->
+                        <Label id="_IDGenLabel24" text="State" labelFor="_IDGenInput6"/>
+                        <Input id="_IDGenInput6" value="{state}" placeholder="State"/>
+
+                        <!-- ZIP -->
+                        <Label id="_IDGenLabel25" text="ZIP" labelFor="_IDGenInput7"/>
+                        <Input id="_IDGenInput7" value="{zip}" placeholder="ZIP"/>
+
+                        <!-- Tax ID -->
+                        <Label id="_IDGenLabel26" text="Tax ID" labelFor="_IDGenInput8"/>
+                        <Input id="_IDGenInput8" value="{taxId}" placeholder="Tax ID"/>
+
+                        <!-- Bank Account -->
+                        <Label id="_IDGenLabel27" text="Bank Account" labelFor="_IDGenInput9"/>
+                        <Input id="_IDGenInput9" value="{bankAccount}" placeholder="Bank Account"/>
+
+                        <!-- IFSC -->
+                        <Label id="_IDGenLabel32" text="IFSC" labelFor="_IDGenInput10"/>
+                        <Input id="_IDGenInput10" value="{ifsc}" placeholder="IFSC"/>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+
+       <buttons>
+            <Button id="_IDGenButton14" text="Save" type="Emphasized" press="onSaveVendor"/>
+       
+            <Button id="_IDGenButton16" text="Cancel" press="onCancelUpdate"/>
+            
+            
+        
+         
+            <Button id="btnUpdate" text="Delete" type="Reject" press="onDeleteForm"/>
+        </buttons>
+
+    </Dialog>
+</core:FragmentDefinition>

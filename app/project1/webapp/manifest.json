@@ -1,0 +1,185 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.5",
+      "toolsId": "21f36490-3bfe-4105-8b5e-35ed1558e270"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/vendor/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "project1.view",
+        "async": true,
+        "Path": "project1.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "registration",
+          "pattern": "list",
+          "target": [
+            "Targetregistraion"
+          ]
+        },
+         {
+          "name": "dashboard",
+          "pattern": "dashboard",
+          "target": [
+            "Targetdashboard"
+          ]
+        },
+        {
+          "name": "admin",
+          "pattern": "admin",
+          "target": [
+            "Targetadmin"
+          ]
+        },
+        {
+          "name": "form",
+          "pattern": "form",
+          "target": [
+            "Targetform"
+          ]
+        },
+        {
+          "name": "table",
+          "pattern": "table",
+          "target": [
+            "Targettable"
+          ]
+        },
+        {
+          "name": "vendordetail",
+          "pattern": "vendordetail/{id}",
+          "target": [
+            "Targetvendordetail"
+          ]
+        }
+
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "Targetregistraion": {
+          "id": "registration",
+          "name": "registration"
+        },
+        "Targetdashboard": {
+          "id": "dashboard",
+          "name": "dashboard"
+        },
+        "Targetadmin": {
+          "id": "admin",
+          "name": "admin"
+        },
+        "Targetform": {
+          "id": "form",
+          "name": "form"
+        },
+        "Targettable": {
+          "id": "table",
+          "name": "table"
+        },
+        "Targetvendordetail": {
+          "id": "vendordetail",
+          "name": "vendordetail"
+        }
+       
+      }
+    },
+    "rootView": {
+      "viewName": "project1.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

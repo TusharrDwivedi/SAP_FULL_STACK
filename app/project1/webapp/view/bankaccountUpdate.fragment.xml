@@ -1,0 +1,58 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="updateAccountDialog" title="Update Account Details" stretch="true">
+        <content>
+            <VBox id="_IDGenVBox2" class="sapUiSmallMargin">
+                <Panel id="_IDGenPanel2" headerText="Account Information" expandable="false">
+                    <content>
+                        <!-- Account Holder -->
+                        <Label id="_IDGenLabel61" text="Account Holder" labelFor="accHolderInput"/>
+                        <Input id="accHolderInput" value="{Accountholde}" placeholder="Account Holder"/>
+
+                        <!-- Account Number -->
+                        <Label id="_IDGenLabel62" text="Account Number" labelFor="accNumberInput"/>
+                        <Input id="accNumberInput" value="{accountNumber}" placeholder="Account Number"/>
+
+                        <!-- IFSC -->
+                        <Label id="_IDGenLabel63" text="IFSC" labelFor="ifscInput"/>
+                        <Input id="ifscInput" value="{ifsc}" placeholder="IFSC"/>
+
+                        <!-- Bank Name -->
+                        <Label id="_IDGenLabel64" text="Bank Name" labelFor="bankNameInput"/>
+                        <Input id="bankNameInput" value="{bankName}" placeholder="Bank Name"/>
+
+                        <!-- Account Type -->
+                        <Label id="_IDGenLabel65" text="Account Type" labelFor="accTypeSelect"/>
+                        <Select id="accTypeSelect" selectedKey="{accountType}" width="100%">
+                            <items>
+                                <core:Item id="_IDGenItem36" key="Savings" text="Savings"/>
+                                <core:Item id="_IDGenItem37" key="Current" text="Current"/>
+                                <core:Item id="_IDGenItem38" key="Salary"  text="Salary"/>
+                                <core:Item id="_IDGenItem39" key="NRO"     text="NRO"/>
+                                <core:Item id="_IDGenItem40" key="NRE"     text="NRE"/>
+                            </items>
+                        </Select>
+
+                        <!-- Status -->
+                        <Label id="_IDGenLabel66" text="Status" labelFor="accStatusSelect"/>
+                        <Select id="accStatusSelect" selectedKey="{status}" width="100%">
+                            <items>
+                                <core:Item id="_IDGenItem41" key="Active"   text="Active"/>
+                                <core:Item id="_IDGenItem42" key="Inactive" text="Inactive"/>
+                                <core:Item id="_IDGenItem43" key="Blocked"  text="Blocked"/>
+                                <core:Item id="_IDGenItem44" key="Closed"   text="Closed"/>
+                            </items>
+                        </Select>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+
+        <!-- Use only 'buttons' aggregation -->
+        <buttons>
+            <Button id="_IDGenButton17" text="Save"   type="Emphasized" press="onSaveAccountUpdate"/>
+            <Button id="_IDGenButton18" text="Cancel"                      press="onCancelAccountUpdate"/>
+            <Button id="_IDGenButton22" text="Delete" type="Reject"        press="onDeleteAccountUpdate"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

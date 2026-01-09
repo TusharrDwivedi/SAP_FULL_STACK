@@ -1,0 +1,39 @@
+.quickLinksCard,
+.sectionCard {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.08);
+    padding: 1rem;
+}
+ .loginPageRoot {
+    background: linear-gradient(135deg, #f3f4f6, #e2e8f0);
+    height: 100vh;
+}
+.loginCard {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 2rem;
+}
+.brandTitle {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+.brandSubtitle {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+.formBox Label {
+    font-weight: bold;
+}
+.loginButton {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+
+.sapMPanel {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}

@@ -1,0 +1,82 @@
+
+<mvc:View
+    controllerName="project1.controller.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page id="vendorFormPage" title="Vendor Registration Form" showFooter="true">
+        <content>
+            <form:SimpleForm
+                id="vendorForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="3"
+                emptySpanXL="1" emptySpanL="1" emptySpanM="1"
+                columnsXL="2" columnsL="2" columnsM="1"
+                class="sapUiSmallMargin">
+
+                <!-- Vendor Details -->
+                <Label id="_IDGenLabel" text="Vendor Name"/>
+                <Input id="vendorName" placeholder="Enter Vendor Name" required="true"/>
+
+                <Label id="_IDGenLabel1" text="Email"/>
+                <Input id="email1" type="Email" placeholder="Enter Email Address" required="true"/>
+
+                <Label id="_IDGenLabel2" text="Phone"/>
+                <Input id="phone1" type="Tel" placeholder="Enter Phone Number"/>
+
+                <Label id="_IDGenLabel3" text="Company Name"/>
+                <Input id="companyName1" placeholder="Enter Company Name" required="true"/>
+
+                <!-- Category Dropdown -->
+                <Label id="_IDGenLabel4" text="Category"/>
+                <Select id="companyCategory" width="100%">
+                    <items>
+                        <core:Item id="_IDGenItem6" key="IT" text="IT Services"/>
+                        <core:Item id="_IDGenItem7" key="Monitoring" text="Monitoring"/>
+                        <core:Item id="_IDGenItem8" key="Finance" text="Finance"/>
+                        <core:Item id="_IDGenItem9" key="Construction" text="Construction Firms"/>
+                        <core:Item id="_IDGenItem10" key="Automotive" text="Automotive Companies"/>
+                        <core:Item id="_IDGenItem11" key="Banking" text="Banking Firms"/>
+                    </items>
+                </Select>
+
+                <!-- Address Details -->
+                <Label id="_IDGenLabel5" text="Address"/>
+                <Input id="address" placeholder="Enter Address"/>
+
+                <Label id="_IDGenLabel6" text="City"/>
+                <Input id="city1" placeholder="Enter City"/>
+
+                <Label id="_IDGenLabel8" text="State / Province"/>
+                <Input id="state1" placeholder="Enter State / Province"/>
+
+                <Label id="_IDGenLabel9" text="Zip Code"/>
+                <Input id="zip" placeholder="Enter Zip Code"/>
+
+                <!-- Tax & Banking -->
+                <Label id="_IDGenLabel12" text="Tax ID / GST"/>
+                <Input id="taxId1" placeholder="Enter Tax ID / GST"/>
+
+                <Label id="_IDGenLabel13" text="Bank Account No."/>
+                <Input id="bankAccount" placeholder="Enter Bank Account Number"/>
+
+                <Label id="_IDGenLabel31" text="IFSC / Routing Code"/>
+                <Input id="ifsc" placeholder="Enter IFSC / Routing Code"/>
+
+            </form:SimpleForm>
+        </content>
+
+        <!-- Footer -->
+        <footer>
+            <Toolbar id="_IDGenToolbar1">
+                <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+                <Button id="_IDGenButton1" text="Submit" type="Emphasized" press="onSubmitForm"/>
+                <Button id="_IDGenButton2" text="Cancel" type="Reject" press="onCancel"/>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

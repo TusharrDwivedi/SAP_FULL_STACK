@@ -1,0 +1,165 @@
+<mvc:View
+    controllerName="project1.controller.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    >
+
+    <Page id="_IDGenPag1" >
+    	 <!-- ===== HEADER BAR ===== -->
+                
+                    <tnt:ToolHeader id="_IDenTooHeader">
+                        <!-- Add press handler here -->
+                        <Button id="_IDGentton5"
+                                icon="sap-icon://menu2"
+                                type="Transparent"
+                                tooltip="Toggle navigation"
+                                press="onToggleSideNav"/>
+                        <Title id="_IDGeTite1" text="Vendor Details" level="H3"/>
+                        <ToolbarSpacer id="_IGenToobarSpacer1"/>
+                        <Button id="_IDGeutton6" text="Help Docs" icon="sap-icon://hint" type="Transparent"/>
+       
+                <MenuButton id="adminenuBt"
+                    text="Admin User"
+                    type="Transparent"
+                    icon="sap-icon://customer">
+            <menu>
+                <Menu id="admiMen">
+                <MenuItem id="meuudat"
+                              text="Udate Profile"
+                              icon="sap-icon://edit"
+                              press="onUpdateprofile"/>
+                    <MenuItem id="menFeeback"
+                              text="Feedback"
+                              icon="sap-icon://feedback"
+                              press="onAdminFeedback"/>
+                    <MenuItem id="meuLogot"
+                              text="Logout"
+                              icon="sap-icon://log"
+                              press="onlogout"/>
+
+        </Menu>
+        </menu>
+        </MenuButton>
+
+
+                    </tnt:ToolHeader>
+                
+
+		<HBox id="_IDGenBox5">
+		    <VBox id="_IDGnVBox3">
+
+        	<tnt:SideNavigation id="sideNavigtion" selectedKey="walked" expanded="false">
+			<tnt:NavigationList id="_IDGenNaviationList2">
+				<tnt:NavigationListItem id="_IDGenNavgationListItem" text="Home" icon="sap-icon://home" press="admindashboard" />
+		
+				<tnt:NavigationListItem id="_IDGenNaviationListItem3" text="All Vendors" icon="sap-icon://list" press="openList"/>
+			</tnt:NavigationList>
+	
+		</tnt:SideNavigation>
+
+      
+     </VBox>
+
+<!-- Table to show Vendors data -->
+<VBox id="_IDGeVBox4">
+
+
+
+<!-- Vendors Table converted to Products-style (bindings preserved) -->
+
+<Table id="vendrsTable"
+       items="{/Vendors}"
+       mode="SingleSelectMaster"
+       itemPress="onVendorItemPress"
+       inset="false"
+       width="100%"
+       sticky="ColumnHeaders,HeaderToolbar"
+       class="">
+
+  <!-- Header Toolbar -->
+  <headerToolbar>
+    <OverflowToolbar id="_IDGenOverflowToolbar">
+      <Title id="_IDGenTitle3" text="All Vendors ({= ${/Vendors}.length || 0 })" level="H3"/>
+      <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+
+      <!-- Optional quick actions -->
+      <Button id="_IDGenButton8" icon="sap-icon://action-settings" type="Transparent" tooltip="Settings" press="onOpenSettings"/>
+      <Button id="_IDGenButton9" icon="sap-icon://download" type="Transparent" tooltip="Export" press="onExport"/>
+
+      <!-- View selector to resemble the screenshot -->
+
+      
+    </OverflowToolbar>
+  </headerToolbar>
+
+  <!-- Columns -->
+  
+<!-- Columns -->
+<columns>
+  <!-- PRODUCT (rich multi-line block) -->
+  <Column id="_IDGenColumn4" width="auto">
+    <Text id="_IDGenText6" text="Vendors"/>
+  </Column>
+
+  <!-- AVAILABILITY (narrower + centered to reduce gap) -->
+  <Column id="_IDGenColumn5" width="10rem" hAlign="Center">
+    <Text id="_IDGenText7" text="Current Status"/>
+  </Column>
+
+  <!-- ACTIONS (narrower + compact) -->
+  <Column id="_IDGenColumn6" width="30rem" hAlign="Center" demandPopin="true">
+    <Text id="_IDGenText8" text="Actions"/>
+  </Column>
+</columns>
+
+<!-- Items -->
+<items>
+  <ColumnListItem id="_IDGenColumnListItem" type="Active" press="onVendorItemPress">
+    <cells>
+
+      <!-- PRODUCT CELL (unchanged bindings) -->
+      <VBox id="_IDGenVBox4" class="sapUiSmallMarginTopBottom">
+        <ObjectIdentifier id="_IDGenObjectIdentifier"
+                          title="{vendorName}"
+                          text="{companyName}"
+                          titleActive="true"/>
+        <Text id="_IDGenText9"
+              text="{= 'Created At: ' + ${path: 'createdAt', formatter: '.formatDate'} }"
+              wrapping="true"/>
+      </VBox>
+
+      <!-- AVAILABILITY CELL (unchanged binding to formatter) -->
+      <ObjectStatus id="_IDGenObjectStatus1"
+                    text="{path: 'status', formatter: '.formatStatusText'}"
+                    state="{path: 'status', formatter: '.formatStatusState'}"
+                    icon="{path: 'status', formatter: '.formatStatusIcon'}"/>
+
+      <!-- ACTIONS CELL: icon-only, compact, minimal gap -->
+      <HBox id="_IDGenHBox2" class="actionsCell" justifyContent="Center" alignItems="Center">
+        <Button id="_IDGenButton10"
+                icon="sap-icon://accept"
+                type="Transparent"
+                tooltip="Approve"
+                press="onApproveVendor"/>
+        <Button id="_IDGenButton11"
+                icon="sap-icon://decline"
+                type="Transparent"
+                tooltip="Reject"
+                press="onRejectVendor"/>
+      </HBox>
+
+    </cells>
+  </ColumnListItem>
+</items>
+
+</Table>
+
+</VBox>
+</HBox>
+
+        
+        </Page>
+    
+</mvc:View>

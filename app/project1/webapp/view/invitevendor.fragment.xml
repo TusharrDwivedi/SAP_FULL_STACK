@@ -1,0 +1,61 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="addVendorDialog"
+            title="Invite Vendor"
+            type="Message"
+            draggable="true"
+            resizable="true"
+            contentWidth="30rem"
+            afterClose=".onAddVendorDialogClosed">
+
+        <content>
+            <f:SimpleForm id="_IDGenSimpleForm1"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+                columnsXL="1" columnsL="1" columnsM="1"
+                class="sapUiContentPadding">
+
+                <!-- Company Name -->
+                <Label id="_IDGenLabel16" text="Company Name" labelFor="companyName"/>
+                <Input id="companyName"
+                       placeholder="Enter company name"
+                       width="100%" showClearIcon="true"/>
+
+                <!-- Vendor Name -->
+                <Label id="_IDGenLabel28" text="Vendor Name" labelFor="vendorName"/>
+                <Input id="vendorName1"
+                       placeholder="Enter vendor name"
+                       width="100%" showClearIcon="true"/>
+
+                <!-- Type of Company -->
+                <Label id="_IDGenLabel29" text="Type of Company" labelFor="companyType"/>
+                <Select id="companyType" width="100%">
+                    <items>
+                        <core:Item id="_IDGenItem" key="IT" text="IT Services"/>
+                        <core:Item id="_IDGenItem1" key="Monitoring" text="Monitoring"/>
+                        <core:Item id="_IDGenItem2" key="Finance" text="Finance"/>
+                        <core:Item id="_IDGenItem3" key="Construction" text="Construction Firms"/>
+                        <core:Item id="_IDGenItem4" key="Automotive" text="Automotive Companies"/>
+                        <core:Item id="_IDGenItem5" key="Banking" text="Banking Firms"/>
+                    </items>
+                </Select>
+
+                <!-- Company Email -->
+                <Label id="_IDGenLabel30" text="Company Email" labelFor="companyEmail"/>
+                <Input id="companyEmail"
+                       placeholder="Enter company email"
+                       type="Email"
+                       width="100%" showClearIcon="true"/>
+
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button id="_IDGenButton12" text="Add Vendor" type="Emphasized" icon="sap-icon://add" press=".onAddVendorConfirm"/>
+        </beginButton>
+        <endButton>
+            <Button id="_IDGenButton15" text="Cancel" icon="sap-icon://decline" press="onAddVendorCancel"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

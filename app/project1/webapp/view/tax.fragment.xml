@@ -1,0 +1,70 @@
+
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <form:SimpleForm id="_IDGenSimpleForm"
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+        adjustLabelSpan="false"
+        emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+
+        <Title id="_IDGenTitle5" text="Tax ID Details" />
+
+        <!-- Name -->
+        <Label id="_IDGenLabel42" text="Name" required="true"/>
+        <Input id="inpName" placeholder="e.g., PAN, GSTIN, EIN" required="true" />
+
+        <!-- Tax Type -->
+        <Label id="_IDGenLabel43" text="Tax Type" required="true"/>
+        <Select id="selTaxType">
+            <items>
+                <core:Item id="_IDGenItem27" key="PAN" text="PAN"/>
+                <core:Item id="_IDGenItem28" key="GSTIN" text="GSTIN"/>
+                <core:Item id="_IDGenItem29" key="TIN" text="TIN"/>
+                <core:Item id="_IDGenItem30" key="VAT" text="VAT"/>
+                <core:Item id="_IDGenItem31" key="EIN" text="EIN"/>
+                <core:Item id="_IDGenItem32" key="Other" text="Other"/>
+            </items>
+        </Select>
+
+        <!-- Tax ID -->
+        <Label id="_IDGenLabel44" text="Tax ID" required="true"/>
+        <Input id="inpTaxId" placeholder="Enter tax identifier" required="true" />
+
+        <!-- Country (ISO-2) -->
+        <Label id="_IDGenLabel45" text="Country (ISO-2)" required="true"/>
+        <Input id="inpCountry" placeholder="e.g., IN, US, DE" required="true" />
+
+        <!-- State Code -->
+        <Label id="_IDGenLabel46" text="State Code"/>
+        <Input id="inpStateCode" placeholder="e.g., MH, TN, CA" />
+
+        <!-- Effective From -->
+        <Label id="_IDGenLabel47" text="Effective From"/>
+        <DatePicker id="dpEffectiveFrom"
+                    placeholder="Select start date"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="yyyy-MM-dd" />
+
+        <!-- Effective To -->
+        <Label id="_IDGenLabel48" text="Effective To"/>
+        <DatePicker id="dpEffectiveTo"
+                    placeholder="Select end date"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="yyyy-MM-dd" />
+
+        <!-- Status -->
+        <Label id="_IDGenLabel49" text="Status" required="true"/>
+        <Select id="selStatus1">
+            <items>
+                <core:Item id="_IDGenItem33" key="Active" text="Active"/>
+                <core:Item id="_IDGenItem34" key="Inactive" text="Inactive"/>
+                <core:Item id="_IDGenItem35" key="Expired" text="Expired"/>
+            </items>
+        </Select>
+       
+    </form:SimpleForm>
+    </core:FragmentDefinition>

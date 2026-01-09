@@ -1,0 +1,57 @@
+
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <form:SimpleForm id="_IDGenSimpleForm2"
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+        adjustLabelSpan="false"
+        emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+
+        <Title id="_IDGenTitle" text="Account Details" />
+
+        <!-- Account Holder -->
+        <Label id="_IDGenLabel33" text="Account Holder" required="true"/>
+        <Input id="inpAccountholde" placeholder="Enter account holder name" required="true" />
+
+        <!-- Account Number -->
+        <Label id="_IDGenLabel34" text="Account Number" required="true"/>
+        <Input id="inpAccountNumber" placeholder="Enter account number" required="true" />
+
+        <!-- IFSC -->
+        <Label id="_IDGenLabel35" text="IFSC" required="true"/>
+        <Input id="inpIFSC" placeholder="Enter IFSC code" required="true" />
+
+        <!-- Bank Name -->
+        <Label id="_IDGenLabel36" text="Bank Name" required="true"/>
+        <Input id="inpBankName" placeholder="Enter bank name" required="true" />
+
+        <!-- Account Type -->
+        <Label id="_IDGenLabel37" text="Account Type" required="true"/>
+        <Select id="selAccountType">
+            <items>
+                <core:Item id="_IDGenItem18" key="Savings" text="Savings"/>
+                <core:Item id="_IDGenItem19" key="Current" text="Current"/>
+                <core:Item id="_IDGenItem20" key="Salary" text="Salary"/>
+                <core:Item id="_IDGenItem21" key="NRO" text="NRO"/>
+                <core:Item id="_IDGenItem22" key="NRE" text="NRE"/>
+            </items>
+        </Select>
+
+        <!-- Status -->
+        <Label id="_IDGenLabel38" text="Status" required="true"/>
+        <Select id="selStatus">
+            <items>
+                <core:Item id="_IDGenItem23" key="Active" text="Active"/>
+                <core:Item id="_IDGenItem24" key="Inactive" text="Inactive"/>
+                <core:Item id="_IDGenItem25" key="Blocked" text="Blocked"/>
+                <core:Item id="_IDGenItem26" key="Closed" text="Closed"/>
+            </items>
+        </Select>
+
+       
+    </form:SimpleForm>
+</core:FragmentDefinition>

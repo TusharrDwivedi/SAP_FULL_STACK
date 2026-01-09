@@ -1,0 +1,158 @@
+
+<mvc:View
+    controllerName="project1.controller.admin"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:l="sap.ui.layout">
+       <Page id="_IDGenPage1"  class="sapUiContentPadding">
+
+    <tnt:ToolPage id="tolPage" sideExpanded="false">
+        <!-- ===== HEADER BAR ===== -->
+        <tnt:header>
+            <tnt:ToolHeader id="_IDGenToolHeader1">
+                <Button id="_IDGenButton7" icon="sap-icon://menu2" type="Transparent" tooltip="Toggle navigation" press=".onCollapseExpandPress"/>
+                <Title id="_IDGenTitle4" text="Admin Portal Dashboard" level="H3"/>
+                <ToolbarSpacer id="_IDGenToolbarSpacer3"/>
+                <Button id="_IDGenButton13" text="Help Docs" icon="sap-icon://hint" type="Transparent"/>
+                <MenuButton id="_IDGenMenuButton1" text="Admin User" icon="sap-icon://customer">
+                    <menu>
+                        <Menu id="_IDGenMenu1">
+                            <MenuItem id="_IDGenMenuItem3" text="Update Profile" icon="sap-icon://edit" press=".onUpdateprofile"/>
+                            <MenuItem id="_IDGenMenuItem4" text="Feedback" icon="sap-icon://feedback" press=".onAdminFeedback"/>
+                            <MenuItem id="_IDGenMenuItem5" text="Logout" icon="sap-icon://log" press=".onlogout"/>
+                        </Menu>
+                    </menu>
+                </MenuButton>
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <!-- ===== SIDE NAVIGATION ===== -->
+        
+    <tnt:sideContent>
+        <tnt:SideNavigation id="sideNav" selectedKey="walked" expanded="false">
+            <tnt:NavigationList id="_IDGenNavigationList2">
+                <tnt:NavigationListItem id="_IDGenNavigationListItem" text="Dashboard" icon="sap-icon://home"/>
+                <tnt:NavigationListItem id="_IDGenNavigationListItem1" text="Add Vendor" icon="sap-icon://add" press="onOpenAddVendor"/>
+                <tnt:NavigationListItem id="_IDGenNavigationListItem2" text="All Vendors" icon="sap-icon://group" press="onNavigateToAllVendors"/>
+                <tnt:NavigationListItem id="_IDGenNavigationListItem3" text="Update Profile" icon="sap-icon://edit"/>
+            </tnt:NavigationList>
+        </tnt:SideNavigation>
+    </tnt:sideContent>
+
+
+
+        <!-- ===== MAIN CONTENTS ===== -->
+        <tnt:mainContents>
+          
+                
+
+    
+<l:Grid
+    id="dashboardGrid"
+    defaultSpan="L6 M6 S12"
+    hSpacing="2"
+    vSpacing="2"
+    width="100%">
+
+    <!-- Row 1: Tiles side by side -->
+    
+
+<GenericTile
+    id="tileTotalVendors"
+    press="onNavigateToAllVendors"
+    header="Total Vendors"
+    subheader="All statuses"
+    frameType="OneByHalf"
+    
+    class="sapUiSmallMarginTop">
+    <TileContent id="_IDGenTileContent">
+        <NumericContent id="_IDGenNumericContent1"
+            value="{vm>/vendorCount}"
+            icon="sap-icon://group"/>
+    </TileContent>
+</GenericTile>
+
+<GenericTile
+    id="tilePendingApprovals"
+    header="Pending Approvals"
+    subheader="All statuses"
+    frameType="OneByHalf"
+   
+    class="sapUiSmallMarginTop">
+    <TileContent id="_IDGenTileContent1">
+        <NumericContent id="_IDGenNumericContent2"
+            value="{vm>/PendingApprovals}"
+            icon="sap-icon://task"/>
+    </TileContent>
+</GenericTile>
+
+
+    <!-- Row 2: Charts side by side -->
+    <viz:VizFrame
+        id="vendorStatusChart"
+        uiConfig="{applicationSet:'fiori'}"
+        vizType="column"
+        height="300px"
+        width="100%"
+        vizProperties='{
+            "plotArea": { "dataLabel": { "visible": true } },
+            "legend":   { "visible": false },
+            "title":    { "visible": true, "text": "Vendors by Status" }
+        }'
+        class="sapUiSmallMarginEnd">
+        <viz:dataset>
+            <viz.data:FlattenedDataset id="_IDGenFlattenedDataset" data="{vm>/vendorStatusData}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition id="_IDGenDimensionDefinition" name="Status" value="{status}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition id="_IDGenMeasureDefinition" name="Count" value="{count}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+        <viz:feeds>
+            <viz.feeds:FeedItem id="_IDGenFeedItem1" uid="categoryAxis" type="Dimension" values="Status"/>
+            <viz.feeds:FeedItem id="_IDGenFeedItem2" uid="valueAxis" type="Measure" values="Count"/>
+        </viz:feeds>
+    </viz:VizFrame>
+
+    <viz:VizFrame
+        id="vendorCategoryPie"
+        uiConfig="{applicationSet:'fiori'}"
+        vizType="pie"
+        height="300px"
+        width="100%"
+        vizProperties='{
+            "plotArea": { "dataLabel": { "visible": true, "showTotal": true } },
+            "legend": { "visible": true },
+            "title":  { "visible": true, "text": "Vendors by Company Category" }
+        }'
+        class="sapUiSmallMarginBegin">
+        <viz:dataset>
+            <viz.data:FlattenedDataset id="_IDGenFlattenedDataset1" data="{vm>/vendorCategoryData}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition id="_IDGenDimensionDefinition1" name="Category" value="{category}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition id="_IDGenMeasureDefinition1" name="Total" value="{total}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+        <viz:feeds>
+            <viz.feeds:FeedItem id="_IDGenFeedItem3" uid="color" type="Dimension" values="Category"/>
+            <viz.feeds:FeedItem id="_IDGenFeedItem4" uid="size" type="Measure" values="Total"/>
+        </viz:feeds>
+    </viz:VizFrame>
+
+</l:Grid>
+
+
+        </tnt:mainContents>
+    </tnt:ToolPage>
+     </Page>
+</mvc:View>

@@ -1,0 +1,69 @@
+
+<mvc:View controllerName="project1.controller.registration"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page id="userDetailsPage" title="User Registration" class="sapUiContentPadding">
+        <content>
+            <!-- Card-style Panel -->
+            <Panel id="_IDGenPanel1" headerText="Create Your Account"
+                   class="sapUiResponsiveMargin"
+                   width="50rem"
+                   expandable="false"
+                   backgroundDesign="Translucent">
+                <content>
+                    <VBox id="_IDGenVBox5" class="sapUiSmallMargin" width="100%" justifyContent="Center" alignItems="Stretch">
+
+                        <!-- Row 1: User Name -->
+                        <HBox id="_IDGenHBox" class="sapUiSmallMarginBottom" justifyContent="Start">
+                            <VBox id="_IDGenVBox6" width="100%">
+                                <Label id="_IDGenLabel7" text="User Name" labelFor="name"/>
+                                <Input id="name"
+                                       placeholder="Enter your name"
+                                       width="100%"
+                                       showClearIcon="true"
+                                       />
+                            </VBox>
+                        </HBox>
+
+                        <!-- Row 2: Email -->
+                        <HBox id="_IDGenHBox3" class="sapUiSmallMarginBottom" justifyContent="Start">
+                            <VBox id="_IDGenVBox7" width="100%">
+                                <Label id="_IDGenLabel14" text="Email" labelFor="email"/>
+                                <Input id="email"
+                                       placeholder="Enter your email"
+                                       type="Email"
+                                       width="100%"
+                                       showClearIcon="true"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Row 3: Password -->
+                        <HBox id="_IDGenHBox4" class="sapUiSmallMarginBottom" justifyContent="Start">
+                            <VBox id="_IDGenVBox8" width="100%">
+                                <Label id="_IDGenLabel15" text="Password" labelFor="password"/>
+                                <Input id="password"
+                                       placeholder="Enter your password"
+                                       type="Password"
+                                       width="100%"
+                                       showClearIcon="true"
+                                       />
+                            </VBox>
+                        </HBox>
+
+                        <!-- Submit Button -->
+                        <HBox id="_IDGenHBox7" justifyContent="Center" class="sapUiMediumMarginTop">
+                            <Button id="_IDGenButton" text="Register"
+                                    type="Emphasized"
+                                    width="12rem"
+                                    icon="sap-icon://accept"
+                                    press="onSubmit"/>
+                        </HBox>
+
+                    </VBox>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
